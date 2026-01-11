@@ -1,0 +1,766 @@
+/* Modern Black & White Theme */
+
+.tasks-container {
+  width: 100%;
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem;
+  background-color: #ffffff;
+}
+
+.tasks-container h2 {
+  margin: 0 0 2rem 0;
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #000000;
+  letter-spacing: -0.01em;
+}
+
+/* Loading State */
+.loading-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 4rem 2rem;
+  gap: 1.5rem;
+}
+
+.spinner {
+  border: 3px solid #f0f0f0;
+  border-top: 3px solid #000000;
+  border-radius: 50%;
+  width: 48px;
+  height: 48px;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.loading-container p {
+  color: #666666;
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+
+/* Error State */
+.error-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 3rem 2rem;
+  gap: 1.5rem;
+  background-color: #ffffff;
+  border: 1px solid #e5e5e5;
+  border-radius: 12px;
+}
+
+.error-icon {
+  font-size: 2.5rem;
+  opacity: 0.7;
+}
+
+.error-message {
+  color: #000000;
+  text-align: center;
+  margin: 0;
+  font-weight: 500;
+  font-size: 1rem;
+}
+
+.retry-button {
+  padding: 0.75rem 2rem;
+  background-color: #000000;
+  color: #ffffff;
+  border: 1px solid #000000;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 0.95rem;
+  font-weight: 600;
+  transition: all 0.2s ease;
+  letter-spacing: -0.01em;
+}
+
+.retry-button:hover {
+  background-color: #1a1a1a;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.retry-button:active {
+  transform: translateY(0);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+}
+
+/* Empty State */
+.empty-container {
+  padding: 4rem 2rem;
+  text-align: center;
+  color: #666666;
+  background-color: #ffffff;
+  border: 1px solid #e5e5e5;
+  border-radius: 12px;
+}
+
+.empty-container p {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+/* Success Message */
+.success-message {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1rem 1.25rem;
+  margin-bottom: 1.5rem;
+  background-color: #f8f8f8;
+  border: 1px solid #e5e5e5;
+  border-left: 3px solid #000000;
+  border-radius: 8px;
+  color: #000000;
+  font-weight: 500;
+  font-size: 0.95rem;
+  animation: slideDown 0.3s ease-out;
+}
+
+.success-icon {
+  font-size: 1.25rem;
+  color: #000000;
+  font-weight: 700;
+}
+
+/* Error Message Banner */
+.error-message-banner {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1rem 1.25rem;
+  margin-bottom: 1.5rem;
+  background-color: #f8f8f8;
+  border: 1px solid #e5e5e5;
+  border-left: 3px solid #000000;
+  border-radius: 8px;
+  color: #000000;
+  font-weight: 500;
+  font-size: 0.95rem;
+  animation: slideDown 0.3s ease-out;
+  position: relative;
+}
+
+.close-error {
+  margin-left: auto;
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  color: #666666;
+  cursor: pointer;
+  padding: 0;
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 6px;
+  transition: all 0.2s ease;
+  font-weight: 300;
+  line-height: 1;
+}
+
+.close-error:hover {
+  background-color: #e5e5e5;
+  color: #000000;
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Create Task Form */
+.create-task-form {
+  margin-bottom: 2.5rem;
+  padding-bottom: 2rem;
+  border-bottom: 1px solid #e5e5e5;
+}
+
+.form-group {
+  display: flex;
+  gap: 0.75rem;
+  margin-bottom: 0.5rem;
+}
+
+.task-input {
+  flex: 1;
+  padding: 0.875rem 1.25rem;
+  border: 1px solid #e5e5e5;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 400;
+  background-color: #ffffff;
+  color: #000000;
+  transition: all 0.2s ease;
+  font-family: inherit;
+}
+
+.task-input::placeholder {
+  color: #999999;
+}
+
+.task-input:focus {
+  outline: none;
+  border-color: #000000;
+  box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.05);
+}
+
+.task-input:disabled {
+  background-color: #f8f8f8;
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.char-count {
+  font-size: 0.75rem;
+  color: #999999;
+  text-align: right;
+  margin-top: 0.5rem;
+  font-weight: 500;
+}
+
+/* Buttons */
+.btn {
+  padding: 0.75rem 1.5rem;
+  border: 1px solid #000000;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  font-family: inherit;
+  letter-spacing: -0.01em;
+}
+
+.btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  transform: none !important;
+}
+
+.btn-primary {
+  background-color: #000000;
+  color: #ffffff;
+  min-width: 120px;
+  border-color: #000000;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background-color: #1a1a1a;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.btn-primary:active:not(:disabled) {
+  transform: translateY(0);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+}
+
+.btn-toggle,
+.btn-edit,
+.btn-delete {
+  padding: 0.5rem 0.75rem;
+  font-size: 1rem;
+  background-color: #ffffff;
+  border: 1px solid #e5e5e5;
+  color: #000000;
+  min-width: 40px;
+}
+
+.btn-toggle:hover:not(:disabled) {
+  background-color: #f8f8f8;
+  border-color: #000000;
+  transform: translateY(-1px);
+}
+
+.btn-edit:hover:not(:disabled) {
+  background-color: #f8f8f8;
+  border-color: #000000;
+  transform: translateY(-1px);
+}
+
+.btn-delete:hover:not(:disabled) {
+  background-color: #f8f8f8;
+  border-color: #000000;
+  transform: translateY(-1px);
+}
+
+.btn-save {
+  background-color: #000000;
+  color: #ffffff;
+  border-color: #000000;
+}
+
+.btn-save:hover:not(:disabled) {
+  background-color: #1a1a1a;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.btn-cancel {
+  background-color: #ffffff;
+  color: #000000;
+  border-color: #e5e5e5;
+}
+
+.btn-cancel:hover:not(:disabled) {
+  background-color: #f8f8f8;
+  border-color: #000000;
+  transform: translateY(-1px);
+}
+
+.btn-confirm-delete {
+  background-color: #000000;
+  color: #ffffff;
+  border-color: #000000;
+}
+
+.btn-confirm-delete:hover {
+  background-color: #1a1a1a;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+/* Tasks List */
+.tasks-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.task-item {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 1.25rem;
+  background-color: #ffffff;
+  border: 1px solid #e5e5e5;
+  border-radius: 12px;
+  transition: all 0.2s ease;
+}
+
+.task-item:hover {
+  border-color: #000000;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  transform: translateY(-1px);
+}
+
+.task-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex: 1;
+  gap: 1rem;
+}
+
+.task-completed {
+  text-decoration: line-through;
+  color: #999999;
+  font-weight: 400;
+}
+
+.task-pending {
+  color: #000000;
+  font-weight: 500;
+}
+
+.task-status {
+  font-size: 1.25rem;
+  opacity: 0.7;
+  flex-shrink: 0;
+}
+
+.task-actions {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+/* Task Edit Form */
+.task-edit-form {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.task-edit-input {
+  width: 100%;
+  padding: 0.875rem 1.25rem;
+  border: 2px solid #000000;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 500;
+  background-color: #ffffff;
+  color: #000000;
+  font-family: inherit;
+}
+
+.task-edit-input:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.1);
+}
+
+.task-edit-actions {
+  display: flex;
+  gap: 0.75rem;
+  justify-content: flex-end;
+}
+
+/* Delete Confirmation Dialog */
+.delete-confirmation-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  animation: fadeIn 0.2s ease-out;
+  padding: 1rem;
+}
+
+.delete-confirmation-dialog {
+  background-color: #ffffff;
+  padding: 2rem;
+  border-radius: 16px;
+  max-width: 420px;
+  width: 100%;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+  animation: slideUp 0.3s ease-out;
+  border: 1px solid #e5e5e5;
+}
+
+.delete-confirmation-dialog h3 {
+  margin: 0 0 1rem 0;
+  color: #000000;
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.delete-confirmation-dialog p {
+  margin: 0.75rem 0;
+  color: #666666;
+  line-height: 1.6;
+  font-size: 0.95rem;
+}
+
+.warning-text {
+  color: #000000;
+  font-weight: 600;
+  margin-top: 1.5rem !important;
+  font-size: 0.9rem;
+}
+
+.confirmation-actions {
+  display: flex;
+  gap: 0.75rem;
+  justify-content: flex-end;
+  margin-top: 2rem;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Responsive Design */
+@media (max-width: 600px) {
+  .tasks-container {
+    padding: 1.5rem 1rem;
+  }
+
+  .tasks-container h2 {
+    font-size: 1.25rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .form-group {
+    flex-direction: column;
+  }
+
+  .btn-primary {
+    width: 100%;
+  }
+
+  .task-item {
+    padding: 1rem;
+  }
+
+  .task-content {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.75rem;
+  }
+
+  .task-actions {
+    width: 100%;
+    justify-content: flex-end;
+  }
+
+  .delete-confirmation-dialog {
+    padding: 1.5rem;
+    border-radius: 12px;
+  }
+
+  .confirmation-actions {
+    flex-direction: column;
+    margin-top: 1.5rem;
+  }
+
+  .confirmation-actions .btn {
+    width: 100%;
+  }
+
+  .app h1 {
+    font-size: 1.5rem;
+    padding: 1.5rem 1rem 1rem;
+  }
+}
+
+/* Focus visible for accessibility */
+.btn:focus-visible,
+.task-input:focus-visible,
+.task-edit-input:focus-visible {
+  outline: 2px solid #000000;
+  outline-offset: 2px;
+}
+
+/* Smooth scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Task enter animation */
+.task-item {
+  animation: taskFadeIn 0.25s ease forwards;
+}
+
+@keyframes taskFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Active click feedback */
+.btn:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+/* Hover glow for important actions */
+.btn-primary:hover,
+.btn-save:hover,
+.btn-confirm-delete:hover {
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+}
+
+/* Task focus (keyboard & edit mode) */
+.task-item:focus-within {
+  border-color: #000000;
+  box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.08);
+}
+
+/* Editing pulse effect */
+.task-edit-input {
+  animation: pulseBorder 1.2s ease-in-out infinite alternate;
+}
+
+@keyframes pulseBorder {
+  from {
+    box-shadow: 0 0 0 0 rgba(0, 0, 0, 0.2);
+  }
+  to {
+    box-shadow: 0 0 0 6px rgba(0, 0, 0, 0.05);
+  }
+}
+
+/* Delete modal button emphasis */
+.btn-confirm-delete {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-confirm-delete::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(255, 255, 255, 0.15);
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.btn-confirm-delete:hover::after {
+  opacity: 1;
+}
+
+/* Overlay click hint */
+.delete-confirmation-overlay {
+  cursor: pointer;
+}
+
+.delete-confirmation-dialog {
+  cursor: default;
+}
+
+/* Empty state subtle bounce */
+.empty-container {
+  animation: emptyFloat 1.5s ease-in-out infinite alternate;
+}
+
+@keyframes emptyFloat {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(-4px);
+  }
+}
+
+/* Status colors */
+.task-pending {
+  color: #1f2937; /* dark gray */
+}
+
+.task-completed {
+  color: #6b7280;
+  text-decoration: line-through;
+}
+
+/* Task item accent bar */
+.task-item::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 12px;
+  bottom: 12px;
+  width: 4px;
+  border-radius: 4px;
+  background-color: #e5e7eb;
+}
+
+.task-item:hover::before {
+  background-color: #3b82f6; /* blue */
+}
+
+.task-item:has(.task-completed)::before {
+  background-color: #10b981; /* green */
+}
+
+/* Buttons */
+.btn-primary {
+  background: linear-gradient(135deg, #3b82f6, #2563eb);
+  border-color: #2563eb;
+}
+
+.btn-primary:hover {
+  background: linear-gradient(135deg, #2563eb, #1d4ed8);
+}
+
+.btn-toggle {
+  color: #10b981;
+}
+
+.btn-toggle:hover {
+  background-color: rgba(16, 185, 129, 0.1);
+}
+
+.btn-edit {
+  color: #f59e0b;
+}
+
+.btn-edit:hover {
+  background-color: rgba(245, 158, 11, 0.1);
+}
+
+.btn-delete {
+  color: #ef4444;
+}
+
+.btn-delete:hover {
+  background-color: rgba(239, 68, 68, 0.1);
+}
+
+/* Filter + search */
+select.task-input {
+  cursor: pointer;
+  background-color: #f9fafb;
+}
+
+/* Success & error colors */
+.success-message {
+  border-left-color: #10b981;
+  background-color: #ecfdf5;
+}
+
+.error-message-banner {
+  border-left-color: #ef4444;
+  background-color: #fef2f2;
+}
+
+/* Delete dialog */
+.delete-confirmation-dialog h3 {
+  color: #ef4444;
+}
+
+/* Subtle glow on hover */
+.task-item:hover {
+  box-shadow: 0 10px 25px rgba(59, 130, 246, 0.15);
+}
